@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="英文改錯">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11152a" media="(prefers-color-scheme: dark)">
+<title>英文作文錯誤訂正筆記</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a patient tutor's notebook, clear and encouraging, no clutter.
+   IDEA: the corrected essay notebook (作文簿) - ruled paper, red margin line, red-pen edits.
+   PICTURE: a ruled page with real student sentences struck through and rewritten in red pen.
+   COLOUR and TYPE: white paper, ink navy text, red pen accent, yellow highlighter; Noto Sans TC + Caveat for pen marks.
+   LAYOUT: ruled header page, sticky notes/practice switch, one column of tables, practice as one card at a time. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#11152a);--ink:light-dark(#1a2148,#e6e9f7);--mute:light-dark(#5a6286,#9ca4c8);--rule:light-dark(#dbe4f6,#232b4a);--red:light-dark(#d1262f,#ff7070);--hl:light-dark(#fff1a6,#544a10);--card:light-dark(#f4f7fd,#181d36);--ok:light-dark(#11804a,#5fd39a);--line:light-dark(#e3e7f2,#2a3152)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}h2{font-size:clamp(24px,3vw,32px);font-weight:900}h3{font-size:19px;margin:28px 0 10px}
+b.r{color:var(--red)}b.w{text-decoration:underline wavy var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{padding-top:max(clamp(28px,4vw,64px),calc(env(safe-area-inset-top) + 20px))!important;background:var(--bg) repeating-linear-gradient(transparent 0 39px,var(--rule) 39px 40px);border-bottom:1px solid var(--line);position:relative}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:max(3vw,8px);width:2px;background:var(--red);opacity:.45}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);font-weight:900;line-height:1.05}
+.hero p{color:var(--mute);max-width:34em;margin:14px 0 20px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 22px;margin:0 0 22px;padding:0;list-style:none}
+.stats li{font-size:14px;color:var(--mute)}.stats b{display:block;font-size:30px;color:var(--ink);line-height:1.1}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn.p{background:var(--ink);color:var(--bg)}
+.page{background:var(--bg);border:1px solid var(--line);border-radius:6px;box-shadow:0 18px 40px -18px rgba(20,30,80,.35);padding:30px 22px 56px 46px;position:relative;background-image:repeating-linear-gradient(transparent 0 51px,var(--rule) 51px 52px);transform:rotate(.6deg)}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:2px;background:var(--red);opacity:.5}
+.page p{margin:0;color:var(--ink);font-size:clamp(15px,1.7vw,18px);line-height:52px}
+.ed{position:relative;display:inline-block;line-height:1.25}.ed s{color:var(--mute);text-decoration-color:var(--red);text-decoration-thickness:2px}
+.ed i{position:absolute;left:50%;bottom:1.3em;transform:translateX(-50%) rotate(-4deg);font:600 1.35em/1 Caveat,cursive;color:var(--red);font-style:normal;white-space:nowrap}
+.page .sc{position:absolute;right:18px;bottom:10px;font:600 34px/1 Caveat,cursive;color:var(--red);transform:rotate(-8deg)}
+.page small{display:block;font-size:13px;color:var(--mute);line-height:1.5;margin-top:6px}
+@media(max-width:820px){.hg{grid-template-columns:minmax(0,1fr)}.page{transform:none}}
+</style>
+<header class="band hero" id="home">
+  <div class="wrap hg">
+    <div>
+      <h1>英文作文錯誤訂正筆記</h1>
+      <p>今天上課的文法改錯與中式英文矯正，整理成「原句 → 正確句」對照，考前快速複習；讀完直接到練習區自我檢測。</p>
+      <ul class="stats">
+        <li><b>35</b>題文法改錯與辨識</li>
+        <li><b>40</b>組中式英文矯正</li>
+        <li><b>25</b>個必記搭配詞</li>
+        <li><b>200</b>題練習（四題型各 50）</li>
+      </ul>
+      <div class="cta"><a class="btn p" href="#practice">開始練習</a><a class="btn" href="#notes">讀筆記</a></div>
+      <div id="cont"></div>
+    </div>
+    <div class="page" aria-label="批改示意">
+      <p>The picture shows <span class="ed"><s>a</s><i>an</i></span> absurd scene in a library <span class="ed"><s>studying</s><i>study</i></span> room.</p>
+      <p>A girl is <span class="ed"><s>playing</s><i>using</i></span> her phone alone.</p>
+      <p>The librarian <span class="ed"><s>fly</s><i>flies</i></span> into a rage.</p>
+      <small>✗ 需要訂正　△ 文法可接受，但有更自然的說法</small>
+      <span class="sc">Good!</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.ab{position:sticky;top:0;padding-top:max(6px,env(safe-area-inset-top))!important;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:6px max(4vw,8px);background:var(--bg);border-bottom:1px solid var(--line);min-height:57px}
+.ab a,.ab button{justify-self:start;color:var(--ink);text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border:0;background:none;font-size:15px;white-space:nowrap}
+#abR{justify-self:end}#abT{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{display:flex;gap:8px;padding:12px 0 4px;white-space:nowrap}
+.sub button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-size:14px}
+.sub .tg{border-color:var(--ink)}.sub .tg[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cont{margin-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:15px}
+.pr{margin-top:18px;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:0 18px;min-height:44px;font-weight:700}
+</style>
+<nav class="ab" id="ab" hidden><a id="abL" href="#home">‹ 首頁</a><b id="abT"></b><span id="abR"></span></nav>
+
+<style>
+#notes section{padding-top:36px}
+.lead{color:var(--mute);margin:6px 0 0}
+.tw{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-size:13px;font-weight:700;color:var(--mute);background:var(--card);padding:10px 14px}
+td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+td.ans{transition:filter .2s}
+body.hide td.ans:not(.show){filter:blur(6px);cursor:pointer;user-select:none}
+.tip{background:var(--hl);padding:10px 14px;border-radius:8px;margin:12px 0;font-size:15px}
+.frag p{margin:4px 0}
+.chk{list-style:none;padding:0;margin:12px 0;display:grid;gap:6px}
+.chk label{display:flex;gap:12px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px;min-height:48px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--red);flex:none}
+.chk input:checked+span{color:var(--mute);text-decoration:line-through}
+.chkbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.chkbar button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px}
+.motto{font:600 clamp(30px,4vw,42px)/1.1 Caveat,cursive;color:var(--red);margin:28px 0 4px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<main id="notes" class="band" style="padding-top:4px" hidden>
+<div class="wrap">
+  <div class="sub scroll" id="subnav"><button class="tg" id="hide" aria-pressed="false">遮住答案</button><button data-go="p1">Part 1 原作文</button><button data-go="p2">Part 2 綜合改錯</button><button data-go="p3">Part 3 文法觀念</button><button data-go="p4">Part 4 中式英文</button><button data-go="p5">Part 5 搭配詞</button><button data-go="p6">Part 6 自我檢查</button></div>
+  <section id="p1">
+    <h2>Part 1　原作文錯誤訂正</h2>
+    <p class="lead">紅色波浪線是錯的地方，紅字是訂正後的寫法。按「遮住答案」可以先自己改，再點正確句對答案。</p>
+    <div id="t-p1"></div>
+    <h3>Key Grammar &amp; Expressions</h3>
+    <div id="t-key"></div>
+    <button class="pr" data-practice="g">練習這部分：找錯＋訂正 ›</button>
+  </section>
+
+  <section id="p2">
+    <h2>Part 2　綜合文法改錯</h2>
+    <h3>B1 — Grammar Correction</h3><div id="t-b1"></div>
+    <h3>B2 — Grammar Correction</h3><div id="t-b2"></div>
+    <h3>C — Correct or Incorrect</h3><div id="t-c"></div>
+    <button class="pr" data-practice="g">練習這部分：找錯＋訂正 ›</button>
+  </section>
+
+  <section id="p3">
+    <h2>Part 3　重要文法觀念</h2>
+    <h3 id="n31">3.1 主詞動詞一致</h3><div id="t-31"></div>
+    <p class="tip">along with、together with、as well as 等附加片語不會改變主詞的單複數。<br>the number of + 複數名詞 → 單數動詞；a number of + 複數名詞 → 複數動詞。</p>
+    <h3 id="n32">3.2 關係子句</h3><div id="t-32"></div>
+    <p class="lead">判斷方式：把關係子句還原成完整句子。</p><div id="t-32b"></div>
+    <p class="tip">不要只看先行詞是不是地點。子句缺主詞或受詞 → which／that；子句完整、缺的是地點副詞（in／at the place）→ where。</p>
+    <h3 id="n33">3.3 動詞形式</h3><div id="t-33"></div>
+    <h3 id="n34">3.4 不完整句</h3>
+    <div class="tw frag" style="padding:12px 16px">
+      <p>✗ Although social media is convenient.</p>
+      <p>✓ Although social media is convenient, <b class="r">it can be distracting</b>.</p>
+      <p style="margin-top:12px">✗ Because no one can guarantee their safety.</p>
+      <p>✓ <b class="r">Leaving belongings unattended is risky</b> because no one can guarantee their safety.</p>
+    </div>
+    <p class="tip">Because、Although、Since、If 引導的從屬子句，在正式作文中必須搭配主要子句。也不要把 Because…so、Although…but 寫在同一句。</p>
+    <h3>3.5 lack 的三種用法</h3><div id="t-35"></div>
+    <p class="lead">✗ Many people are lack of awareness. → ✓ Many people <b class="r">lack</b> awareness.<br>易混補充：be unaware of + N（不知道……）意思不同，不是 lack 的用法。</p>
+    <button class="pr" data-practice="g">練習這部分：找錯＋訂正 ›</button>
+  </section>
+
+  <section id="p4">
+    <h2>Part 4　中式英文矯正</h2>
+    <p class="lead">把中文逐字翻成英文，最容易寫出不自然的搭配。</p>
+    <h3>E1　1–10</h3><div id="t-e1"></div>
+    <h3>E2　11–20</h3><div id="t-e2"></div>
+    <h3>E3　21–30</h3><div id="t-e3"></div>
+    <h3>E4　31–40</h3><div id="t-e4"></div>
+    <button class="pr" data-practice="c">練習這部分：中式英文 ›</button>
+  </section>
+
+  <section id="p5">
+    <h2>Part 5　今日必記搭配詞</h2>
+    <div id="t-p5"></div>
+    <button class="pr" data-practice="f">練習：搭配詞填空 ›</button> <button class="pr" data-practice="d">練習：中翻英 ›</button>
+  </section>
+
+  <section id="p6">
+    <h2>Part 6　寫作時的自我檢查</h2>
+    <p class="lead">寫完作文後逐項打勾，勾選會存在這台裝置的瀏覽器裡。</p>
+    <ul class="chk" id="chk"></ul>
+    <div class="chkbar"><b id="chkn">0/10 已檢查</b><button id="chkr">重設檢查表</button></div>
+    <p class="motto">Accuracy first, complexity second.</p>
+    <p class="lead">先確保句子正確，再追求句型的複雜度與字彙的豐富度。</p>
+  </section>
+</div>
+</main>
+
+<style>
+.card{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);background:var(--bg);box-shadow:0 14px 34px -22px rgba(20,30,80,.4);max-width:820px}
+.qb{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pill{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 16px;min-height:40px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;text-decoration:none}.rvw{margin:-6px 0 14px;font-size:14px;font-weight:700;color:var(--red)}
+.pill.warn{border-color:var(--red);color:var(--red)}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:8px 0 22px;overflow:hidden}.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.ask{font-size:14px;color:var(--mute);margin:0 0 10px}
+.zh{font-size:18px;font-weight:700;margin:0 0 12px}
+.sen{font-size:clamp(18px,2.4vw,22px);line-height:1.6;margin:0 0 18px}
+.toks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.tok{border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;min-height:44px;font-size:clamp(16px,2.2vw,19px)}
+.tok:hover:not(:disabled){border-color:var(--ink)}.tok:disabled{cursor:default;opacity:1}
+.tok.err{text-decoration:underline wavy var(--red);text-underline-offset:5px;border-color:var(--red)}
+.tok.bad{background:color-mix(in srgb,var(--red) 16%,transparent);border-color:var(--red)}
+.tok.good{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:var(--ok)}
+.opts{display:grid;gap:8px;margin:6px 0 16px}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;min-height:48px;font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--ink)}.opt:disabled{cursor:default}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.noerr{border:1.5px dashed var(--ink);background:transparent;border-radius:999px;padding:8px 18px;min-height:44px;font-weight:700}
+.noerr.good{border-style:solid;border-color:var(--ok);color:var(--ok)}.noerr.bad{border-style:solid;border-color:var(--red);color:var(--red)}
+.blank{display:inline-block;min-width:5em;border-bottom:2px solid var(--ink);text-align:center;padding:0 4px}
+.blank.f{color:var(--red);font-weight:700;border-color:var(--red)}
+.fin{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.fin input{flex:1 1 200px;font:inherit;font-size:17px;padding:10px 14px;min-height:48px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.fin button,.nx{border:0;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 22px;min-height:48px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px}
+.nx.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}.nx:disabled{opacity:.35;cursor:default}.nx.sm{min-height:42px;padding:0 16px;font-size:15px}
+#quiz{display:flex;flex-direction:column;min-height:calc(100dvh - 57px)}.qw{flex:1;padding:20px max(5vw,16px) 28px}
+.act{position:sticky;bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;z-index:5;display:flex;align-items:center;gap:10px;padding:12px max(5vw,16px);background:var(--bg);border-top:1px solid var(--line);min-height:72px}
+.ah{color:var(--mute);font-size:14px}.act .bs{display:flex;gap:8px;margin-left:auto}
+.seg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0}.seg span{color:var(--mute);font-size:14px}
+.seg button{min-height:42px;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mc{border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);display:flex;flex-direction:column;gap:2px}
+.mc b{font-size:18px}.mc .ds{color:var(--mute);font-size:14px}.mc .sts{font-size:14px;margin-top:6px}.mc .bs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.rc{margin-top:16px;border-radius:14px;padding:16px 18px;background:var(--hl);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cat{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0}.cat .bs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:600px){.mcs{grid-template-columns:minmax(0,1fr)}.ah{font-size:13px}}
+.fin .hint{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.fb{border-left:4px solid var(--red);background:var(--card);border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 18px}
+.fb.ok{border-color:var(--ok)}.fb .v{font-weight:900;margin:0 0 6px}.fb.ok .v{color:var(--ok)}.fb:not(.ok) .v{color:var(--red)}
+.fb p{margin:4px 0}.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-right:6px;color:var(--mute)}
+.end h3{margin:0 0 4px;font-size:clamp(28px,4vw,40px)}.end ol{padding-left:1.3em}.end li{margin:8px 0}
+.stop{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;min-height:32px;color:var(--ink)}
+.end h4{font-size:17px;margin:26px 0 10px}.sum{display:grid;gap:8px}.sr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.5em;gap:12px;align-items:center;font-size:15px}.sb{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.sb i{display:block;height:100%;background:var(--red)}.sn{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
+.focus{background:var(--hl);border-radius:10px;padding:14px 16px;margin:18px 0 0}.focus p{margin:6px 0 0;font-size:15px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700;min-height:28px}details small{color:var(--mute)}
+@media(max-width:600px){.sr{grid-template-columns:minmax(0,1fr) 6em}.sb{grid-column:1/-1;grid-row:2}}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+</style>
+<main id="practice" class="band" style="padding-top:24px" hidden><div class="wrap" id="pv"></div></main>
+<main id="quiz" hidden><div class="qw"><div class="wrap"><div class="card" id="stage" aria-live="polite"></div></div></div><div class="act" id="act"></div></main>
+<main id="report" class="band" style="padding-top:24px" hidden><div class="wrap" id="rv"></div></main>
+
+<script>
+{
+const md=(s,c)=>s.replace(/\*\*(.+?)\*\*/g,`<b class="${c}">$1</b>`);
+const tbl=(h,rows,ans=[1])=>`<div class="tw"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>ans.includes(i)?`<td class="ans">${md(c,'r')}</td>`:`<td>${md(c,'w')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const put=(id,html)=>{document.getElementById(id).innerHTML=html};
+const OC=['原句','正確句'];
+
+put('t-p1',tbl(OC,[
+["1. The picture shows **a absurd** scene in a library **studying room**.","The picture shows **an absurd** scene in a library **study room**."],
+["2. There is a girl who is playing her phone enjoyably sits in front of a huge desk alone.","A girl **is sitting** alone at a large desk, happily **using her phone**."],
+["3. The librarian sitting **in library desk fly** into a rage.","The librarian sitting **at the library desk flies** into a rage."],
+["4. Since these people apparently seemed they didn't have the needs to use the area at that time.","These people **did not seem to need** the seats at that time."],
+["5. Because no one can promise that the belongings have no risk to be stolen.","**This is because** no one can **guarantee** that the belongings **will not be stolen**."],
+["6. As **the one of** the students who **had been waiting to have a seat**, I strongly suggest a new rule.","As **one of** the students who **have been waiting for a seat**, I strongly suggest a new rule."],
+["7. The library can formulate **a clear and serious regulations**.","The library can formulate **clear and strict regulations**."],
+["8. A sign **written** “Please Do Not Save Seats” **is hung** on the wall.","A sign **that reads** “Please Do Not Save Seats” **hangs** on the wall."],
+["9. **The problems** like this have happened four times **in this week**.","**Problems** like this have occurred four times **this week**."],
+["10. After fifteen minutes the users left the seats, they had given up the use rights of the seat.","**If users leave their seats unattended for more than fifteen minutes, they should lose their right to occupy them.**"]]));
+
+put('t-key',tbl(['重要觀念','正確用法'],[["冠詞","an absurd scene"],["主要子句與分詞","A girl is sitting..., using her phone."],["地點介系詞","sit at a desk"],["seem 句型","seem to V／It seems that + S + V"],["need 句型","need to V／have a need to V"],["risk 句型","the risk of V-ing"],["one of 句型","one of the + 複數名詞"],["等待座位","wait for a seat"],["嚴格的規定","strict regulations"],["告示牌寫著……","A sign that reads..."],["時間副詞","this week／last year／next month（前面不加介系詞）"],["持續時間","for fifteen minutes"],["使用權","the right to use"]]));
+
+put('t-b1',tbl(OC,[
+["1. The number of students waiting outside **are** increasing.","The number of students waiting outside **is** increasing."],
+["2. Although the school has introduced a new policy.","Although the school has introduced a new policy, **some students still ignore it**."],
+["3. The students who arrived early **finds** a seat.","The students who arrived early **found** a seat."],
+["4. Leaving their bags on the desk, **the seats** remain occupied.","Leaving their bags on the desk, **the students** keep the seats occupied."],
+["5. The teacher suggested **students to turn off** their phones.","The teacher suggested **that students turn off** their phones."],
+["6. The information **are** useful to everyone.","The information **is** useful to everyone."],
+["7. If everyone follows the rule, the problem **would** be solved.","If everyone follows the rule, the problem **will** be solved."],
+["8. The school should provide **students a quiet environment to study**.","The school should provide **students with a quiet environment in which to study**."],
+["9. What **should we do** is unclear.","What **we should do** is unclear."],
+["10. The campaign aims to reduce waste, **saving** money, and protect wildlife.","The campaign aims to reduce waste, **save** money, and protect wildlife."]]));
+
+put('t-b2',tbl(OC,[
+["1. I **have visited** the library yesterday.","I **visited** the library yesterday."],
+["2. The girl **which** is holding a book looks worried.","The girl **who** is holding a book looks worried."],
+["3. Students are encouraged to **discussing** their ideas.","Students are encouraged to **discuss** their ideas."],
+["4. Many people **are lack of** awareness of this issue.","Many people **lack** awareness of this issue."],
+["5. The new policy was introduced by the school last month and helps students now.","✓ 原句正確：不同時態對應不同時間。"],
+["6. There **is** many reasons to support this idea.","There **are** many reasons to support this idea."],
+["7. The students enjoyed **to work** together.","The students enjoyed **working** together."],
+["8. **A useful advice** can change a person's life.","**A useful piece of advice** can change a person's life."],
+["9. The park **where** we visited was crowded.","The park **which／that** we visited was crowded."],
+["10. Not only **the policy reduces** waste but it also saves money.","Not only **does the policy reduce** waste, but it also saves money."]]));
+
+put('t-c',tbl(['原句','訂正'],[
+["1. There are several students waiting for available seats.","✓ Correct"],
+["2. What concerns me most is the lack of consideration for others.","✓ Correct"],
+["3. The books left on the desk belong to my friend.","✓ Correct"],
+["4. Because the bus was late, I missed the meeting.","✓ Correct"],
+["5. The teacher, along with her students, **are** preparing for the event.","The teacher, along with her students, **is** preparing for the event."]]));
+
+put('t-31',tbl(['✗ 錯誤','✓ 正確'],[["The number of students are increasing.","The number of students **is** increasing."],["A number of students prefers online learning.","A number of students **prefer** online learning."],["The teacher, along with her students, are preparing.","The teacher, along with her students, **is** preparing."],["The information are useful.","The information **is** useful."]]));
+put('t-32',tbl(['✗ 錯誤','✓ 正確'],[["The library where we visited","The library **which** we visited"],["The community center which we volunteer","The community center **where** we volunteer"],["The girl which helped me","The girl **who** helped me"],["The library where we studied","✓ 原句正確"]]));
+put('t-32b',tbl(['還原句子','關係詞'],[["We visited **the library**.（缺受詞）","which"],["We studied **in the library**.（地點副詞）","where"],["We volunteer **at the community center**.（地點副詞）","where"],["We cleaned **the park**.（缺受詞）","which"]]));
+put('t-33',tbl(['✗ 錯誤','✓ 正確'],[["suggest someone to do","suggest that someone (should) do"],["encourage someone doing","encourage someone to do"],["enjoy to do","enjoy doing"],["avoid to do","avoid doing"],["prevent someone to do","prevent someone from doing"],["make someone to do","make someone do"],["decide doing","decide to do"],["be used to do（習慣做）","be used to doing"]]));
+put('t-35',tbl(['詞性','句型','例句'],[["V.","lack + N","He lacks confidence."],["N.","a lack of + N","The problem stems from a lack of confidence."],["Adj.","be lacking in + N","He is lacking in confidence."]],[1]));
+
+const E3=['原本用法','正確／自然用法','中文'];
+put('t-e1',tbl(E3,[["play one's phone","**use one's phone**","使用手機"],["have the needs to study","**need to study**","需要讀書"],["give others inconvenience","**cause inconvenience to others**","造成他人不便"],["make a rule more serious","**make a rule stricter**","使規定更嚴格"],["have no risk to be stolen","**be safe from theft**","沒有遭竊的風險"],["let people have a better environment","**provide people with a better environment**","提供更好的環境"],["make people have more awareness","**raise people's awareness**","提升人們的意識"],["do something to this problem","**do something about this problem**","採取行動處理問題"],["learn many knowledge","**acquire a lot of knowledge**","獲得許多知識"],["discuss about the issue","**discuss the issue**","討論議題"]]));
+put('t-e2',tbl(E3,[["pay efforts to improve","**make efforts to improve**","努力改善"],["make a progress","**make progress**","取得進步"],["open the light","**turn on the light**","開燈"],["take a good use of time","**make good use of time**","善用時間"],["very agree with the idea","**strongly agree with the idea**","非常同意此觀點"],["give a deep impression to me","**leave a deep impression on me**","留下深刻印象"],["avoid to waste food","**avoid wasting food**","避免浪費食物"],["the use rights of the seat","**the right to use the seat**","座位使用權"],["have a chance to contact different cultures","**have a chance to experience different cultures**","有機會接觸不同文化"],["people who have immediate demands for seats","**people who urgently need seats**","急需座位的人"]]));
+put('t-e3',tbl(['原句','正確／自然句'],[["21. We should **face to** this problem bravely.","We should **face** this problem bravely."],["22. The Internet brings us **many convenience**.","The Internet **makes life much more convenient**."],["23. Students can learn many new knowledges by joining discussions.","Students can **gain a lot of knowledge** by joining discussions."],["24. The school should **give more attention on** mental health.","The school should **pay more attention to** mental health."],["25. Many people are used to **depend** on their phones.","Many people are used to **depending** on their phones."],["26. The policy **makes a bad influence on** local businesses.","The policy **has a negative impact on** local businesses."],["27. We should prevent our personal information **to be leaked**.","We should prevent our personal information **from being leaked**."],["28. The government should provide citizens more opportunities.","The government should provide **citizens with more opportunities**."],["29. This experience made me **to understand** the importance of teamwork.","This experience made me **understand** the importance of teamwork."],["30. The number of cars brings heavy traffic problems.","**The large number of cars causes serious traffic problems.**"]]));
+put('t-e4',tbl(['原句','正確／自然句'],[["31. Students should make a good arrangement of their studying time.","Students should **plan their study time well**."],["32. We should not judge people by their **outer looking**.","We should not judge people by their **appearance**."],["33. The teacher **suggested me to read** more English articles.","The teacher **suggested that I read** more English articles."],["34. Many teenagers **lack of confidence** when speaking in public.","Many teenagers **lack confidence** when speaking in public."],["35. People should build up a correct concept of recycling.","People should **develop a correct understanding of recycling**."],["36. This activity can increase the relationship between classmates.","This activity can **strengthen relationships between classmates**."],["37. The city should set up more public transportation.","The city should **expand its public transportation services**."],["38. Some students spend too much time on sliding their phones.","Some students spend too much time **scrolling on their phones**."],["39. We can get a lot of benefits through doing exercise.","We can **gain many benefits from exercising**."],["40. The school should take action to decrease the happening of bullying.","The school should **take action to reduce bullying**."]]));
+put('t-p5',tbl(['Collocation','中文'],[["pay attention to","注意"],["raise awareness of","提升對……的意識"],["make efforts to","努力做……"],["make progress","取得進步"],["make good use of","善用"],["acquire knowledge","獲得知識"],["cause inconvenience to","對……造成不便"],["have a negative impact on","對……產生負面影響"],["leave an impression on","留下印象"],["formulate regulations","制定規章"],["enforce regulations","執行規章"],["address an issue","處理議題"],["take effective measures","採取有效措施"],["take action to","採取行動……"],["run the risk of V-ing","冒著……的風險"],["provide A with B","提供 A 某物 B"],["prevent A from V-ing","阻止 A 做某事"],["be used to V-ing","習慣做某事"],["be in urgent need of","迫切需要"],["strengthen relationships","強化人際關係"],["gain benefits from","從……獲得益處"],["respect others' rights","尊重他人的權利"],["ensure equal access to","確保平等的使用機會"],["develop a sense of responsibility","培養責任感"],["leave belongings unattended","將物品留在無人看管的地方"]],[0]));
+
+/* ---------- checklist ---------- */
+const CK=["每個句子都有完整的主要子句","沒有多餘的限定動詞（一個子句一個動詞）","主詞與動詞一致","時態與時間副詞搭配","關係代名詞與關係副詞用對","to V、V-ing、p.p. 用對","冠詞及可數／不可數名詞","介系詞與單字搭配","沒有把中文詞組逐字翻成英文","能用簡單精準的英文時，不刻意用艱深詞彙"];
+let ck=[];try{ck=JSON.parse(localStorage.getItem('ewn-check')||'[]')}catch(e){}
+const drawCk=()=>{put('chk',CK.map((t,i)=>`<li><label><input type="checkbox" data-c="${i}" ${ck[i]?'checked':''}><span>${i+1}. ${t}</span></label></li>`).join(''));document.getElementById('chkn').textContent=`${ck.filter(Boolean).length}/10 已檢查`};
+const saveCk=()=>{try{localStorage.setItem('ewn-check',JSON.stringify(ck))}catch(e){}};
+document.getElementById('chk').addEventListener('change',e=>{ck[e.target.dataset.c]=e.target.checked;saveCk();document.getElementById('chkn').textContent=`${ck.filter(Boolean).length}/10 已檢查`});
+document.getElementById('chkr').addEventListener('click',()=>{ck=[];saveCk();drawCk()});
+drawCk();
+
+/* ---------- notes controls ---------- */
+const hideBtn=document.getElementById('hide');
+hideBtn.addEventListener('click',()=>{const on=document.body.classList.toggle('hide');hideBtn.setAttribute('aria-pressed',on);hideBtn.textContent=on?'顯示答案':'遮住答案';document.querySelectorAll('td.show').forEach(t=>t.classList.remove('show'))});
+document.getElementById('notes').addEventListener('click',e=>{const td=e.target.closest('td.ans');if(td&&document.body.classList.contains('hide'))td.classList.toggle('show')});
+
+/* ---------- practice data ---------- */
+const G=[
+{s:"The number of students who save seats [are] increasing every semester.",o:["is","were","have been"],k:"單複數",e:"The number of + 複數名詞：真正的主詞是 number（單數），所以用 is。"},
+{s:"A number of students [prefers] studying at the library on weekends.",o:["prefer","is preferring","has preferred"],k:"單複數",e:"A number of + 複數名詞 =「許多」，主詞是 students，用複數動詞 prefer。"},
+{s:"The librarian, together with two volunteers, [check] the seats every hour.",o:["checks","are checking","have checked"],k:"單複數",e:"together with 是附加片語，不改變主詞。主詞 the librarian 是單數 → checks。"},
+{s:"The information on the website [are] out of date.",o:["is","were","have been"],k:"單複數",e:"information 是不可數名詞，用單數動詞 is。"},
+{s:"There [is] still many empty seats in the morning.",o:["are","has","have"],k:"單複數",e:"There be 句型的動詞跟後面的名詞一致：many empty seats 是複數 → are。"},
+{s:"My tutor gave me [a useful advice] on my essay.",o:["a useful piece of advice","a useful advices","an useful advice"],k:"單複數",e:"advice 不可數，不能加 a 或 -s；要說 a piece of advice 或 some advice。"},
+{s:"Everyone in my class [like] the new English teacher.",o:["likes","are liking","have liked"],k:"單複數",e:"everyone、everybody、each、every 都當單數 → likes。"},
+{s:"One of my best friends [are] moving to Taipei next month.",o:["is","were","have been"],k:"單複數",e:"one of + 複數名詞，主詞是 one（單數）→ is。"},
+{s:"The police [is] looking into the accident.",o:["are","has","was"],k:"單複數",e:"police 一定當複數用 → The police are...。"},
+{s:"Neither Tom nor his sisters [was] at the party.",o:["were","has been","is"],k:"單複數",e:"Neither A nor B、Either A or B：動詞跟靠近的 B 一致。his sisters 是複數 → were。"},
+{s:"Reading English novels [help] me improve my vocabulary.",o:["helps","are helping","have helped"],k:"單複數",e:"動名詞片語當主詞，視為單數 → helps。別被前面的 novels 騙了。"},
+{s:"What worries me most is the noise in the study room.",ok:1,k:"單複數",e:"正確。What worries me most 是名詞子句當主詞，視為單數 → is。"},
+{s:"There are many students [wait] outside the study room.",o:["waiting","waited","to wait"],k:"一句兩動詞",x:"wait",e:"There are 已經是這個子句的動詞，wait 不能再當動詞，改成分詞 waiting（或 who wait）。",c:"There are many students waiting outside the study room."},
+{s:"My brother [is] goes to school by bike every day.",o:["刪掉 is","把 is 改成 does","把 is 改成 has"],k:"一句兩動詞",c:"My brother goes to school by bike every day.",e:"is 和 goes 都是動詞，一個子句只能有一個。這句講習慣，用 goes 就好。"},
+{s:"She [was] felt nervous before the speech.",o:["刪掉 was","把 was 改成 did","把 was 改成 had been"],k:"一句兩動詞",c:"She felt nervous before the speech.",e:"felt 已經是過去式動詞，前面不能再加 was。"},
+{s:"The students [study] in the library are preparing for the exam.",o:["studying","studied","to study"],k:"一句兩動詞",c:"The students studying in the library are preparing for the exam.",e:"主要動詞是 are preparing。study 要改成分詞 studying 修飾 students（= who are studying）。"},
+{s:"I [am agree] with your opinion.",o:["agree","am agreed","am agreeing"],k:"一句兩動詞",e:"agree 本身就是動詞，不能再加 be 動詞。"},
+{s:"It [is] rained heavily yesterday, so the game was canceled.",o:["刪掉 is","把 is 改成 was","把 is 改成 has"],k:"一句兩動詞",c:"It rained heavily yesterday, so the game was canceled.",e:"rained 已經是動詞，is 多餘；yesterday 也提醒要用過去式。"},
+{s:"The man [stood] at the door was my uncle.",o:["standing","stands","was standing"],k:"一句兩動詞",c:"The man standing at the door was my uncle.",e:"主要動詞是 was。stood 要改成分詞 standing（= who was standing）修飾 the man。"},
+{s:"Many students [are lack of] time-management skills.",o:["lack","are lacking of","are lack"],k:"一句兩動詞",e:"lack 本身是動詞，直接接名詞：lack skills。are lack of 等於放了兩個動詞。"},
+{s:"The books left on the table belong to Amy.",ok:1,k:"一句兩動詞",e:"正確。left on the table 是分詞片語修飾 books，真正的動詞只有 belong，沒有兩個動詞。"},
+{s:"[Because] the seats were all taken, [so] we went home.",o:["刪掉 Because 或 so 其中一個","把 so 改成 and","把 Because 改成 Although"],c:"Because the seats were all taken, we went home.／The seats were all taken, so we went home.",k:"不完整句與連接詞",e:"Because 和 so 都是連接詞，連接兩個子句只能用一個。"},
+{s:"[Although] the test was hard, [but] most students passed.",o:["刪掉 Although 或 but 其中一個","把 but 改成 and","把 Although 改成 Because"],c:"Although the test was hard, most students passed.",k:"不完整句與連接詞",e:"Although 和 but 不能同時出現，只保留一個。"},
+{s:"We stayed at home all day. [Because] it was raining heavily.",o:["把兩句合併：…all day because it was raining heavily.","改成 Because of it was raining heavily.","在句尾加上 so we stayed home."],c:"We stayed at home all day because it was raining heavily.",k:"不完整句與連接詞",e:"Because it was raining heavily. 是從屬子句，不能自己成為一句，要接回主要子句。"},
+{s:"[After] the bell rang. The students rushed out of the classroom.",o:["改成 After the bell rang, the students rushed out…","改成 After the bell rang, so the students rushed out…","改成 After the bell ringing. The students rushed out…"],c:"After the bell rang, the students rushed out of the classroom.",k:"不完整句與連接詞",e:"After 子句要用逗號接主要子句，不能用句號切開；也不能再加 so。"},
+{s:"[When] I got home. My mother was cooking dinner.",o:["改成 When I got home, my mother was cooking dinner.","改成 When I got home, so my mother was cooking dinner.","改成 When I getting home. My mother was cooking dinner."],c:"When I got home, my mother was cooking dinner.",k:"不完整句與連接詞",e:"When 子句不能單獨成句，用逗號接主要子句。"},
+{s:"[Since] I had no money. I couldn't buy the book.",o:["改成 Since I had no money, I couldn't buy the book.","改成 Since I had no money, so I couldn't buy the book.","改成 Since of no money. I couldn't buy the book."],c:"Since I had no money, I couldn't buy the book.",k:"不完整句與連接詞",e:"Since（因為）子句要接主要子句，中間用逗號，不加 so。"},
+{s:"[Because of] the traffic was heavy, we were late.",o:["Because","Due to","Despite"],k:"不完整句與連接詞",e:"because of 後面接名詞；後面是完整子句（the traffic was heavy）要用 because。"},
+{s:"It was late [,] we went home.",o:["改成 , so","改成 , then","保持逗號"],c:"It was late, so we went home.",k:"不完整句與連接詞",e:"逗號不能直接連接兩個完整的句子，要加連接詞（so、and）或改用句號。"},
+{s:"He failed the exam. [Which] made his parents upset.",o:["合併成 He failed the exam, which made his parents upset.","把 Which 改成 What","把 Which 改成 It which"],c:"He failed the exam, which made his parents upset.",k:"不完整句與連接詞",e:"Which made his parents upset. 沒有主要子句，要用逗號接回前一句。"},
+{s:"Since the library was full, we went to a café.",ok:1,k:"不完整句與連接詞",e:"正確。Since 子句接了主要子句 we went to a café，也沒有多加 so。"},
+{s:"I [had gone] to Kenting last summer.",o:["went","have gone","had been gone"],k:"時態",e:"單純敘述過去發生的事用過去式。had + p.p. 只用在「比另一個過去動作更早」的時候。"},
+{s:"I [have finished] my essay two days ago.",o:["finished","had finished","have been finishing"],k:"時態",e:"two days ago 是明確的過去時間，用過去式，不能用現在完成式。"},
+{s:"When I arrived at the station, the train [already left].",o:["had already left","has already left","already leaves"],k:"時態",e:"火車離開比我到達更早（過去的過去）→ had already left。這才是 had + p.p. 該出現的地方。"},
+{s:"We [had had] dinner and then watched a movie last night.",o:["had","have had","were having"],k:"時態",e:"照發生順序敘述（吃飯 → 看電影）用過去式就好，不需要 had + p.p.。"},
+{s:"By the time the teacher came in, the students [finished] the test.",o:["had finished","have finished","finish"],k:"時態",e:"By the time + 過去式，主要子句用過去完成式：老師進來之前，學生已經寫完。"},
+{s:"He told me that he [has lost] his wallet.",o:["had lost","loses","has been losing"],k:"時態",e:"轉述句：told 是過去式，弄丟錢包發生在說話之前 → had lost。"},
+{s:"I had never seen snow before I visited Hokkaido.",ok:1,k:"時態",e:"正確。看雪這件事在「去北海道」之前，用 had never seen 表示更早的經驗。"},
+{s:"If the library enforces the rule, fewer seats [would] be saved.",o:["will","would have","had"],k:"時態",e:"If 子句用現在式，表示可能發生的情況，主要子句用 will（真實條件句）。"},
+{s:"He [didn't went] to school yesterday.",o:["didn't go","didn't goes","wasn't went"],k:"時態",e:"did／didn't 已經表示過去，後面的動詞要用原形。"},
+{s:"The café [where] we visited last weekend was very quiet.",o:["which","when","whose"],k:"關係子句",e:"還原：We visited the café. 子句缺的是受詞，所以用 which／that，不是 where。"},
+{s:"This is the study room [which] I usually review my notes.",o:["where","what","whom"],k:"關係子句",e:"還原：I usually review my notes in the study room. 子句缺的是地點副詞 → where（= in which）。"},
+{s:"The teacher suggested [us to keep] our phones in our bags.",o:["that we keep","us keep","we to keep"],k:"動詞形式",e:"suggest 不接「人 + to V」，要用 suggest that + S +（should）原形 V。"},
+{s:"Most students enjoy [to study] with their friends.",o:["studying","study","studied"],k:"動詞形式",e:"enjoy 後面接 V-ing：enjoy studying。"},
+{s:"The new rule prevents students [to save] seats for their friends.",o:["from saving","saving","to saving"],k:"動詞形式",e:"prevent A from V-ing：阻止 A 做某事。"},
+{s:"Many teenagers are used to [check] their phones before bed.",o:["checking","checked","be checking"],k:"動詞形式",e:"be used to（習慣）的 to 是介系詞，後面接 V-ing。"},
+{s:"Problems like this have occurred three times [in this week].",o:["this week","on this week","at this week"],k:"其他句構",e:"this／last／next + 時間，前面不加介系詞。"},
+{s:"Leaving their books on the desks, [the seats were kept] for hours.",o:["the students kept the seats","the seats kept","the seats were keeping"],k:"其他句構",e:"分詞構句的主詞要和主要子句相同。放書的是學生，不是座位 → the students kept the seats。"},
+{s:"Not only [the rule reduces] conflicts, but it also saves time.",o:["does the rule reduce","the rule does reduce","does the rule reduces"],k:"其他句構",e:"Not only 放句首要倒裝：Not only + 助動詞 + S + 原形 V。"},
+{s:"Not only does the rule save time, but it also reduces arguments.",ok:1,k:"其他句構",e:"正確。Not only 在句首，已經倒裝成 does the rule save。"}];
+
+const C=[
+{zh:"我上課時不應該一直滑手機。",s:"I shouldn't keep ___ during class.",o:["scrolling on my phone","sliding my phone","playing my phone","touching my phone"],k:"逐字翻譯",e:"「滑手機」是 scroll on one's phone；「玩手機」是 use one's phone，不是 play one's phone。"},
+{zh:"我們應該善用時間。",s:"We should ___ our time.",o:["make good use of","take a good use of","use good of","do good use of"],k:"動詞搭配",e:"固定搭配：make good use of。"},
+{zh:"這次經驗讓我留下深刻印象。",s:"The experience ___ on me.",o:["left a deep impression","gave a deep impression","brought a deep impression","put a deep impression"],k:"動詞搭配",e:"leave an impression on someone，動詞用 leave，介系詞用 on。"},
+{zh:"可以幫我開燈嗎？太暗了。",s:"Could you ___? It's too dark.",o:["turn on the light","open the light","start the light","play the light"],k:"動詞搭配",e:"開燈、開電器都用 turn on，不是 open。"},
+{zh:"學校應該更重視學生的心理健康。",s:"Schools should ___ students' mental health.",o:["pay more attention to","give more attention on","put more attention in","take more attention to"],k:"動詞搭配",e:"pay attention to：動詞用 pay，介系詞用 to。"},
+{zh:"這項政策對在地商家有負面影響。",s:"The policy ___ local businesses.",o:["has a negative impact on","makes a bad influence on","brings a bad effect to","gives a negative impact to"],k:"動詞搭配",e:"have a negative impact／effect on。make 和 bring 都不跟 influence 搭配。"},
+{zh:"我們必須防止個人資料外洩。",s:"We must prevent personal information ___.",o:["from being leaked","to be leaked","being leaking","to leak out of"],k:"動詞形式",e:"prevent A from V-ing；資料是「被」洩漏，所以用 being leaked。"},
+{zh:"她的英文寫作進步很多。",s:"She has ___ in her English writing.",o:["made great progress","made a great progress","made great progresses","got a great progress"],k:"可數／不可數",e:"progress 不可數：make progress，不加 a，也不加 -s。"},
+{zh:"這個活動是為了提升大家對回收的意識。",s:"The campaign aims to ___ recycling.",o:["raise people's awareness of","make people have more awareness of","let people more aware","give people awareness to"],k:"逐字翻譯",e:"「提升意識」用 raise awareness of；「make people have...」是逐字翻譯。"},
+{zh:"我們應該勇敢面對這個問題。",s:"We should ___ bravely.",o:["face this problem","face to this problem","face with this problem","face on this problem"],k:"介系詞",e:"face 是及物動詞，直接接受詞，不加 to。"},
+{zh:"這個活動能增進同學之間的感情。",s:"This activity can ___.",o:["strengthen relationships between classmates","increase the relationship between classmates","add the feelings of classmates","raise the relationship of classmates"],k:"動詞搭配",e:"「增進感情」用 strengthen relationships；increase 不跟 relationship 搭配。"},
+{zh:"我們不該以貌取人。",s:"We shouldn't judge people by their ___.",o:["appearance","outer looking","outside look","face looking"],k:"逐字翻譯",e:"「外表」就是 appearance。"},
+{zh:"我們來討論這個議題吧。",s:"Let's ___.",o:["discuss the issue","discuss about the issue","discuss on the issue","have a discuss of the issue"],k:"介系詞",e:"discuss 是及物動詞，後面不加 about；名詞要用 a discussion about。"},
+{zh:"佔位子會造成他人的不便。",s:"Saving seats ___.",o:["causes inconvenience to others","gives others inconvenience","makes others inconvenience","brings inconvenient to others"],k:"逐字翻譯",e:"cause inconvenience to someone。"},
+{zh:"我非常同意這條新規定。",s:"I ___ with the new rule.",o:["strongly agree","very agree","am very agree","very much agreeing"],k:"逐字翻譯",e:"very 不能修飾動詞 agree；用 strongly agree 或 agree completely。"},
+{zh:"這條規定保護急需座位的學生。",s:"The rule protects students who ___.",o:["urgently need seats","have immediate demands for seats","are urgent for seats","need seats urgent"],k:"逐字翻譯",e:"簡單說 urgently need seats 最自然；need seats urgent 少了副詞 -ly。"},
+{zh:"廣泛閱讀能幫助我們獲得許多知識。",s:"Reading widely helps us ___.",o:["gain a lot of knowledge","learn many knowledges","learn many knowledge","get much knowledges"],k:"可數／不可數",e:"knowledge 不可數：a lot of／much knowledge，不加 -s，也不用 many。"},
+{zh:"網路讓生活便利許多。",s:"The Internet ___.",o:["makes life much more convenient","brings us many convenience","gives us many conveniences","lets life more convenient"],k:"逐字翻譯",e:"「讓……更便利」用 make + O + adj.：makes life more convenient。"},
+{zh:"學生應該好好規劃讀書時間。",s:"Students should ___.",o:["plan their study time well","make a good arrangement of their studying time","arrange well their studying time","do a good plan of study time"],k:"逐字翻譯",e:"用簡單的動詞 plan 最清楚；make a good arrangement of 是逐字翻譯。"},
+{zh:"運動能讓我們得到許多好處。",s:"We can ___.",o:["gain many benefits from exercising","get a lot of benefits through doing exercise","take many benefits by exercise","have many benefits to exercise"],k:"介系詞",e:"gain benefits from + N／V-ing。"},
+{zh:"我的英文很爛。",s:"My English is ___.",o:["poor","very bad level","so rotten","low level much"],k:"逐字翻譯",e:"能力不好用 poor（或 not very good）；level 不需要硬放進句子。"},
+{zh:"尖峰時段車很多。",s:"The traffic is ___ during rush hour.",o:["heavy","many","much crowded car","a lot"],k:"形容詞用法",e:"「交通擁擠」用 heavy traffic；traffic 不可數，不能說 many。"},
+{zh:"夜市人好多。",s:"The night market was ___.",o:["crowded","very many people","much people","people mountain people sea"],k:"逐字翻譯",e:"「人很多」用 crowded（或 There were a lot of people）。"},
+{zh:"這支手機的價格很貴。",s:"The price of the phone is ___.",o:["high","expensive","costly much","big"],k:"形容詞用法",e:"price 用 high／low 形容；expensive 用來形容東西：The phone is expensive。"},
+{zh:"你到了打電話給我。",s:"Please ___ when you arrive.",o:["call me","call to me","phone to me","give a call to me to"],k:"介系詞",e:"call 是及物動詞：call someone，不加 to。"},
+{zh:"他很會打籃球。",s:"He ___ basketball.",o:["is good at playing","very can play","is good to play","is very will play"],k:"介系詞",e:"be good at + N／V-ing。"},
+{zh:"我昨晚熬夜。",s:"I ___ last night.",o:["stayed up late","stayed late night","slept late night","opened the night"],k:"逐字翻譯",e:"「熬夜」是 stay up late。"},
+{zh:"我的手機沒電了。",s:"My phone ___.",o:["has run out of battery","has no electricity","is no power","didn't have electric"],k:"逐字翻譯",e:"手機沒電：has run out of battery／is dead。electricity 指電力供應。"},
+{zh:"我可以跟你借筆嗎？",s:"Can I ___ your pen?",o:["borrow","lend","rent","borrow to"],k:"動詞搭配",e:"borrow 是「借入」（borrow A from B）；lend 是「借出」（lend A to B）。"},
+{zh:"考試讓我壓力很大。",s:"I'm ___ because of the exam.",o:["under a lot of pressure","very pressure","big pressure","pressured a lot of"],k:"逐字翻譯",e:"「壓力很大」：be under a lot of pressure 或 feel stressed。pressure 是名詞，不能用 very 修飾。"},
+{zh:"電影太無聊，我覺得好無聊。",s:"The movie was so boring that I felt ___.",o:["bored","boring","boringly","bore"],k:"形容詞用法",e:"-ed 形容人的感受（bored），-ing 形容事物本身（boring）。"},
+{zh:"我對歷史很有興趣。",s:"I ___ history.",o:["am interested in","am interesting in","interest in","am interested on"],k:"形容詞用法",e:"人感興趣用 interested，介系詞用 in。"},
+{zh:"我花太多錢買零食。",s:"I ___ too much money on snacks.",o:["spent","used","paid","cost"],k:"動詞搭配",e:"人 + spend + 錢／時間 + on + N。"},
+{zh:"這本書花了我 300 元。",s:"This book ___ me NT$300.",o:["cost","spent","paid","took"],k:"動詞搭配",e:"東西當主詞用 cost：物 + cost + 人 + 錢。"},
+{zh:"我很擔心考試。",s:"I'm ___ about the exam.",o:["worried","worrying","worry","worries"],k:"形容詞用法",e:"be worried about + N（人覺得擔心用 -ed 形容詞）。"},
+{zh:"我的夢想是成為醫生。",s:"My dream is ___ a doctor.",o:["to become","become","becomes","to becoming"],k:"動詞形式",e:"be 動詞後面不能直接接原形動詞，要用 to become（或 becoming）。"},
+{zh:"我去年參加了英文社。",s:"I ___ the English club last year.",o:["joined","attended","took part","participated"],k:"動詞搭配",e:"加入社團、團體用 join；attend 是出席會議、課程；take part／participate 後面要加 in。"},
+{zh:"她下週要考試。",s:"She will ___ the exam next week.",o:["take","join","attend to","participate"],k:"動詞搭配",e:"參加考試用 take an exam。"},
+{zh:"我想加強我的英文。",s:"I want to ___ my English.",o:["improve","strengthen up","add","make up"],k:"動詞搭配",e:"「加強、提升能力」用 improve。"},
+{zh:"我空閒時喜歡看書。",s:"I like to ___ in my free time.",o:["read","see books","look books","watch books"],k:"逐字翻譯",e:"「看書」就是 read，不是 see／watch books。"},
+{zh:"我在網路上找到這個資料。",s:"I found the information ___.",o:["on the Internet","in the Internet","at the Internet","from the Internet on"],k:"介系詞",e:"在網路上：on the Internet／online。"},
+{zh:"越來越多人在學日文。",s:"___ people are learning Japanese.",o:["More and more","More and more of","Many and many","Much more and more"],k:"逐字翻譯",e:"「越來越多的……」：more and more + N。"},
+{zh:"隨著科技進步，生活改變很多。",s:"___ the development of technology, life has changed a lot.",o:["With","Following with","Along","As"],k:"介系詞",e:"with + N 表示「隨著」；as 後面要接子句（As technology develops, ...）。"},
+{zh:"運動對健康有益。",s:"Exercise is ___ our health.",o:["good for","good to","helpful with","benefit for"],k:"介系詞",e:"be good for + N（對……有益）。"},
+{zh:"我睡過頭，錯過了公車。",s:"I ___ and missed the bus.",o:["overslept","slept over","slept too head","over-slept head"],k:"逐字翻譯",e:"睡過頭：oversleep（過去式 overslept）；sleep over 是「在別人家過夜」。"},
+{zh:"父母應該和孩子溝通。",s:"Parents should ___ their children.",o:["communicate with","communicate to","communicate","talk to with"],k:"介系詞",e:"communicate with someone。"},
+{zh:"我今天有很多功課。",s:"I have ___ today.",o:["a lot of homework","many homeworks","much homeworks","a lot of homeworks"],k:"可數／不可數",e:"homework 不可數，不加 -s，也不用 many。"},
+{zh:"我錯過了最後一班公車。",s:"I ___ the last bus.",o:["missed","lost","passed","failed"],k:"動詞搭配",e:"錯過車、機會用 miss；lose 是遺失。"},
+{zh:"你可以上網查這個單字。",s:"You can ___ the word online.",o:["look up","find up","search up for","check on"],k:"動詞搭配",e:"查字典、查資料：look up a word。"},
+{zh:"不要浪費時間玩遊戲。",s:"Don't ___ playing games.",o:["waste time","waste time to","spend time waste","waste time on to"],k:"動詞形式",e:"waste／spend time + V-ing。"}];
+
+const F=[
+{zh:"學生應該多注意自己的睡眠。",s:"Students should ___ more attention to their sleep.",a:["pay"],k:"動詞搭配",e:"pay attention to"},
+{zh:"這張海報想提升大家對佔位問題的意識。",s:"The poster aims to raise ___ of the seat-saving problem.",a:["awareness"],k:"名詞搭配",e:"raise awareness of"},
+{zh:"試著善用你的空閒時間。",s:"Try to make good ___ of your free time.",a:["use"],k:"名詞搭配",e:"make good use of"},
+{zh:"圖書館提供學生免費的 Wi-Fi。",s:"The library provides students ___ free Wi-Fi.",a:["with"],k:"介系詞",e:"provide A with B"},
+{zh:"新規定阻止人們佔位。",s:"The new rule prevents people ___ saving seats.",a:["from"],k:"介系詞",e:"prevent A from V-ing"},
+{zh:"學校必須採取有效措施阻止霸凌。",s:"The school must take effective ___ to stop bullying.",a:["measures","steps"],k:"名詞搭配",e:"take effective measures"},
+{zh:"太多螢幕時間對睡眠有負面影響。",s:"Too much screen time has a negative ___ on sleep.",a:["impact","effect","influence"],k:"名詞搭配",e:"have a negative impact on"},
+{zh:"把手機留在桌上，你就冒著弄丟的風險。",s:"If you leave your phone on the desk, you run the ___ of losing it.",a:["risk"],k:"名詞搭配",e:"run the risk of V-ing"},
+{zh:"在圖書館裡不要讓物品無人看管。",s:"Never leave your belongings ___ in the library.",a:["unattended"],k:"動詞搭配",e:"leave belongings unattended"},
+{zh:"很多學生迫切需要安靜的讀書空間。",s:"Many students are in urgent ___ of a quiet place to study.",a:["need"],k:"名詞搭配",e:"be in urgent need of"},
+{zh:"打掃教室能幫助學生培養責任感。",s:"Cleaning the classroom helps students develop a sense of ___.",a:["responsibility"],k:"名詞搭配",e:"develop a sense of responsibility"},
+{zh:"圖書館必須盡快處理這個問題。",s:"The library needs to ___ the issue as soon as possible.",a:["address","tackle","handle"],k:"動詞搭配",e:"address an issue（handle、tackle 也可以）"},
+{zh:"佔位子是不尊重他人的權利。",s:"Saving seats does not respect others' ___.",a:["rights"],k:"名詞搭配",e:"respect others' rights"},
+{zh:"這條規定確保每個人都能平等使用讀書空間。",s:"The rule ensures equal ___ to study space for everyone.",a:["access"],k:"名詞搭配",e:"ensure equal access to"},
+{zh:"她的寫作進步很多。",s:"She has made great ___ in her writing.",a:["progress"],k:"名詞搭配",e:"make progress（不可數）"},
+{zh:"圖書館員勃然大怒。",s:"The librarian ___ into a rage.",a:["flew"],k:"動詞搭配",e:"fly into a rage（過去式 flew）"},
+{zh:"圖書館可以制定明確且嚴格的規定。",s:"The library can formulate clear and ___ regulations.",a:["strict"],k:"名詞搭配",e:"strict regulations（不是 serious）"},
+{zh:"他等位子等了半小時。",s:"He waited ___ a seat for half an hour.",a:["for"],k:"介系詞",e:"wait for a seat"},
+{zh:"我很期待見到你。",s:"I'm looking forward ___ seeing you.",a:["to"],k:"介系詞",e:"look forward to + V-ing（to 是介系詞）"},
+{zh:"她很擅長畫畫。",s:"She is good ___ drawing.",a:["at"],k:"介系詞",e:"be good at + V-ing"},
+{zh:"他很怕狗。",s:"He is afraid ___ dogs.",a:["of"],k:"介系詞",e:"be afraid of"},
+{zh:"抽菸有害健康。",s:"Smoking does harm ___ your health.",a:["to"],k:"介系詞",e:"do harm to"},
+{zh:"我們應該好好利用這個機會。",s:"We should take ___ of this opportunity.",a:["advantage"],k:"名詞搭配",e:"take advantage of"},
+{zh:"演唱會因為颱風取消了。",s:"The concert was ___ off because of the typhoon.",a:["called"],k:"動詞片語",e:"call off（取消）"},
+{zh:"請填寫這張表格。",s:"Please fill ___ the form.",a:["in","out"],k:"動詞片語",e:"fill in／fill out a form"},
+{zh:"他終於戒菸了。",s:"He finally gave ___ smoking.",a:["up"],k:"動詞片語",e:"give up + V-ing"},
+{zh:"適應新學校需要時間。",s:"It takes time to get used ___ a new school.",a:["to"],k:"介系詞",e:"get used to + N／V-ing"},
+{zh:"她參加了演講比賽。",s:"She ___ part in the speech contest.",a:["took"],k:"動詞搭配",e:"take part in（參加）"},
+{zh:"典禮將在下週五舉行。",s:"The ceremony will take ___ next Friday.",a:["place"],k:"名詞搭配",e:"take place（舉行、發生）"},
+{zh:"我跟室友處不來。",s:"I can't ___ along with my roommate.",a:["get"],k:"動詞片語",e:"get along with（與……相處）"},
+{zh:"這本書值得一讀。",s:"This book is worth ___.",a:["reading"],k:"動詞形式",e:"be worth + V-ing"},
+{zh:"聽到那個笑話，我忍不住笑了。",s:"I couldn't help ___ when I heard the joke.",a:["laughing"],k:"動詞形式",e:"can't help + V-ing（忍不住）"},
+{zh:"她花了兩小時寫功課。",s:"She spent two hours ___ her homework.",a:["doing","finishing","on"],k:"動詞形式",e:"spend + 時間 + V-ing（或 on + N）"},
+{zh:"他負責打掃教室。",s:"He is responsible ___ cleaning the classroom.",a:["for"],k:"介系詞",e:"be responsible for"},
+{zh:"我們的成功取決於團隊合作。",s:"Our success depends ___ teamwork.",a:["on","upon"],k:"介系詞",e:"depend on"},
+{zh:"這座城市以夜市聞名。",s:"The city is famous ___ its night markets.",a:["for"],k:"介系詞",e:"be famous for"},
+{zh:"我們想到一個好點子。",s:"We came ___ with a great idea.",a:["up"],k:"動詞片語",e:"come up with（想出）"},
+{zh:"不要把功課拖到明天。",s:"Don't put ___ your homework until tomorrow.",a:["off"],k:"動詞片語",e:"put off（拖延）"},
+{zh:"她決定出國念書。",s:"She made a ___ to study abroad.",a:["decision"],k:"名詞搭配",e:"make a decision to V"},
+{zh:"他在作文裡犯了一個錯。",s:"He ___ a mistake in his essay.",a:["made"],k:"動詞搭配",e:"make a mistake（不是 do／have a mistake）"},
+{zh:"我們休息一下吧。",s:"Let's ___ a break.",a:["take","have"],k:"動詞搭配",e:"take a break"},
+{zh:"我考試盡了全力。",s:"I ___ my best on the test.",a:["did","tried"],k:"動詞搭配",e:"do／try one's best"},
+{zh:"他很有幽默感。",s:"He has a good ___ of humor.",a:["sense"],k:"名詞搭配",e:"a sense of humor"},
+{zh:"學生應該準時交作業。",s:"Students should ___ in their homework on time.",a:["hand","turn"],k:"動詞片語",e:"hand in／turn in（繳交）"},
+{zh:"這部電影改編自真實故事。",s:"The movie is based ___ a true story.",a:["on"],k:"介系詞",e:"be based on"},
+{zh:"為了通過考試，她很用功。",s:"In ___ to pass the exam, she studied hard.",a:["order"],k:"連接用語",e:"in order to + V（為了）"},
+{zh:"儘管天氣不好，比賽照常進行。",s:"___ the bad weather, the game went on.",a:["despite"],k:"連接用語",e:"despite + N（= in spite of + N），後面不接子句"},
+{zh:"她從六歲就開始學英文。",s:"She has been learning English ___ she was six.",a:["since"],k:"連接用語",e:"since + 過去時間點，主要子句用完成式"},
+{zh:"我住在這裡十年了。",s:"I have lived here ___ ten years.",a:["for"],k:"介系詞",e:"for + 一段時間；since + 時間點"},
+{zh:"班機因濃霧延誤。",s:"The flight was delayed ___ to heavy fog.",a:["due","owing"],k:"連接用語",e:"due to + N（因為）"}];
+
+const D=[
+{zh:"善用時間",a:["make good use of one's time","make good use of time","make the most of one's time","make the most of time","use one's time well","use time wisely","use one's time wisely"],k:"名詞搭配"},
+{zh:"取得進步",a:["make progress","make great progress","make some progress","improve"],k:"可數／不可數",strict:1,e:"progress 不可數，不加 a。"},
+{zh:"注意細節",a:["pay attention to details","pay attention to the details","pay close attention to details","focus on details","pay more attention to details"],k:"動詞搭配"},
+{zh:"提升人們的意識",a:["raise people's awareness","raise awareness","raise public awareness","increase people's awareness","increase awareness","raise people's awareness of it"],k:"名詞搭配"},
+{zh:"造成他人不便",a:["cause inconvenience to others","cause others inconvenience","inconvenience others","cause trouble for others","cause trouble to others"],k:"逐字翻譯",e:"不說 give others inconvenience。"},
+{zh:"採取行動",a:["take action","take steps","take measures","act"],k:"動詞搭配"},
+{zh:"對健康有負面影響",a:["have a negative impact on health","have a negative effect on health","have a negative influence on health","have a bad effect on health","be harmful to health","be bad for health","do harm to health","harm health","have a negative impact on one's health","have a negative effect on one's health","be harmful to one's health","be bad for one's health","do harm to one's health","harm one's health"],k:"名詞搭配"},
+{zh:"面對這個問題",a:["face the problem","face this problem","deal with the problem","deal with this problem","tackle the problem","tackle this problem","cope with the problem","handle the problem","handle this problem"],k:"介系詞",e:"face 後面不加 to。"},
+{zh:"討論這個議題",a:["discuss the issue","discuss this issue","talk about the issue","talk about this issue","have a discussion about the issue","have a discussion about this issue"],k:"介系詞",e:"discuss 後面不加 about；talk 才要加 about。"},
+{zh:"開燈",a:["turn on the light","turn the light on","turn on the lights","turn the lights on","switch on the light","switch the light on","switch on the lights","switch the lights on"],k:"動詞片語",e:"不說 open the light。"},
+{zh:"留下深刻的印象",a:["leave a deep impression","make a deep impression","leave a strong impression","make a strong impression","leave a lasting impression","make a lasting impression","leave a deep impression on one","leave a deep impression on me"],k:"動詞搭配"},
+{zh:"熬夜",a:["stay up late","stay up","stay up all night"],k:"逐字翻譯"},
+{zh:"滑手機",a:["scroll on one's phone","scroll through one's phone","scroll on phone","scroll through phone","scroll through social media","scroll on one's cellphone","scroll on one's smartphone"],k:"逐字翻譯",e:"不說 slide one's phone。"},
+{zh:"錯過公車",a:["miss the bus"],k:"動詞搭配"},
+{zh:"參加考試",a:["take an exam","take the exam","take a test","take the test","sit an exam","sit for an exam"],k:"動詞搭配",e:"考試用 take，不用 join。"},
+{zh:"加入社團",a:["join a club","join the club","join a school club"],k:"動詞搭配"},
+{zh:"向朋友借錢",a:["borrow money from a friend","borrow money from friends","borrow money from one's friend","borrow money from one's friends","borrow some money from a friend"],k:"動詞搭配",e:"借入用 borrow A from B。"},
+{zh:"把書借給同學",a:["lend a book to a classmate","lend a classmate a book","lend the book to a classmate","lend books to classmates","lend a book to one's classmate","lend one's classmate a book","lend one's book to a classmate"],k:"動詞搭配",e:"借出用 lend A to B。"},
+{zh:"花錢買零食",a:["spend money on snacks","spend one's money on snacks","spend money buying snacks"],k:"動詞搭配"},
+{zh:"浪費時間打電動",a:["waste time playing games","waste time playing video games","waste time on games","waste time on video games","waste one's time playing games","waste one's time playing video games","waste one's time on video games"],k:"動詞形式"},
+{zh:"期待見到你",a:["look forward to seeing you","looking forward to seeing you","can't wait to see you","cannot wait to see you"],k:"介系詞",e:"look forward to + V-ing。"},
+{zh:"習慣早起",a:["be used to getting up early","get used to getting up early","be used to waking up early","get used to waking up early","be accustomed to getting up early","be accustomed to waking up early"],k:"動詞形式",e:"be／get used to + V-ing。"},
+{zh:"阻止人們佔位",a:["prevent people from saving seats","stop people from saving seats","keep people from saving seats","prevent people from reserving seats","stop people from reserving seats"],k:"動詞形式"},
+{zh:"提供學生安靜的環境",a:["provide students with a quiet environment","provide a quiet environment for students","offer students a quiet environment","offer a quiet environment to students","give students a quiet environment","provide students with a quiet place"],k:"介系詞"},
+{zh:"對歷史感興趣",a:["be interested in history","take an interest in history","have an interest in history","show interest in history"],k:"形容詞用法"},
+{zh:"擅長畫畫",a:["be good at drawing","be good at painting","be skilled at drawing","be talented at drawing","excel at drawing","excel in drawing","be great at drawing"],k:"介系詞"},
+{zh:"以夜市聞名",a:["be famous for its night markets","be famous for night markets","be known for its night markets","be known for night markets","be well known for its night markets","be well known for night markets"],k:"介系詞"},
+{zh:"負責打掃教室",a:["be responsible for cleaning the classroom","be in charge of cleaning the classroom","take charge of cleaning the classroom","take responsibility for cleaning the classroom"],k:"介系詞"},
+{zh:"取決於團隊合作",a:["depend on teamwork","depend upon teamwork","rely on teamwork","be dependent on teamwork"],k:"介系詞"},
+{zh:"和父母溝通",a:["communicate with one's parents","communicate with parents","talk with one's parents","talk to one's parents","talk with parents","talk to parents"],k:"介系詞"},
+{zh:"和室友處得來",a:["get along with one's roommate","get along well with one's roommate","get on with one's roommate","get on well with one's roommate","get along with roommates","get along with one's roommates"],k:"動詞片語"},
+{zh:"想出好點子",a:["come up with a good idea","come up with good ideas","come up with a great idea","think of a good idea","think of good ideas","think up a good idea"],k:"動詞片語"},
+{zh:"拖延功課",a:["put off one's homework","put off doing one's homework","put off homework","put off doing homework","procrastinate on one's homework","procrastinate on homework","delay one's homework","delay doing one's homework"],k:"動詞片語"},
+{zh:"繳交作業",a:["hand in one's homework","turn in one's homework","submit one's homework","hand in homework","turn in homework","submit homework","hand in one's assignment","turn in one's assignment","submit one's assignment","hand in assignment","submit assignment"],k:"動詞片語"},
+{zh:"戒菸",a:["quit smoking","give up smoking","stop smoking"],k:"動詞片語"},
+{zh:"取消比賽",a:["cancel the game","call off the game","cancel the match","call off the match","cancel the competition","call off the competition","cancel the contest","call off the contest"],k:"動詞片語"},
+{zh:"（活動、典禮）舉行",a:["take place","be held"],k:"名詞搭配"},
+{zh:"參加演講比賽",a:["take part in a speech contest","participate in a speech contest","join a speech contest","enter a speech contest","compete in a speech contest","take part in a speech competition","participate in a speech competition","join a speech competition","enter a speech competition","compete in a speech competition"],k:"動詞搭配",e:"take part 和 participate 後面要加 in。"},
+{zh:"犯錯",a:["make a mistake","make mistakes"],k:"動詞搭配",e:"不說 do a mistake。"},
+{zh:"做決定",a:["make a decision","make decisions","decide"],k:"動詞搭配"},
+{zh:"休息一下",a:["take a break","have a break","take a rest","have a rest"],k:"動詞搭配"},
+{zh:"盡全力",a:["do one's best","try one's best","try one's hardest","do one's utmost"],k:"動詞搭配"},
+{zh:"有幽默感",a:["have a sense of humor","have a good sense of humor","have a sense of humour","have a good sense of humour","be humorous","be funny"],k:"名詞搭配"},
+{zh:"冒著弄丟手機的風險",a:["run the risk of losing one's phone","take the risk of losing one's phone","risk losing one's phone","run the risk of losing the phone","risk losing the phone"],k:"名詞搭配"},
+{zh:"迫切需要座位",a:["be in urgent need of seats","urgently need seats","desperately need seats","be in desperate need of seats","badly need seats","need seats urgently"],k:"名詞搭配"},
+{zh:"培養責任感",a:["develop a sense of responsibility","build a sense of responsibility","cultivate a sense of responsibility","foster a sense of responsibility"],k:"名詞搭配"},
+{zh:"增進同學之間的感情",a:["strengthen relationships between classmates","strengthen the relationship between classmates","improve relationships between classmates","improve the relationship between classmates","build closer relationships between classmates","bring classmates closer","bring classmates closer together","strengthen the bond between classmates","strengthen bonds between classmates"],k:"逐字翻譯",e:"不說 increase the relationship。"},
+{zh:"越來越多人",a:["more and more people","an increasing number of people","a growing number of people","increasing numbers of people"],k:"逐字翻譯"},
+{zh:"為了通過考試",a:["in order to pass the exam","so as to pass the exam","to pass the exam","in order to pass the test","so as to pass the test","to pass the test","so that one can pass the exam","so that i can pass the exam"],k:"連接用語"},
+{zh:"儘管天氣不好",a:["despite the bad weather","in spite of the bad weather","although the weather was bad","although the weather is bad","even though the weather was bad","even though the weather is bad","though the weather was bad","though the weather is bad","despite the poor weather","in spite of the poor weather"],k:"連接用語",e:"despite／in spite of + N；although + 子句。"}];
+
+const TIP={
+"一句兩動詞":"每個子句只能有一個主要動詞。第二個動作改成 V-ing／p.p.／to V，或用 and、who、which 連接；be 動詞不能和一般動詞並用（✗ I am agree、✗ She was felt）。",
+"不完整句與連接詞":"Because、Since、After、When、If 引導的子句不能自己成為一句，要用逗號接主要子句；一句只用一個連接詞（✗ Because…so、✗ Although…but）；逗號不能直接連接兩個完整句子。",
+"單複數":"先找出真正的主詞：the number of 用單數、a number of 用複數；each、every、everyone 用單數；along with、together with 不改變主詞；information、advice、homework、news 不可數，不加 s。",
+"時態":"有明確的過去時間（yesterday、ago、last…）就用過去式；had + p.p. 只在「比另一個過去動作更早」時使用，照順序敘述用過去式；did 後面接原形；since 搭配現在完成式。",
+"關係子句":"先把子句還原成完整句子：缺主詞或受詞用 who／which／that，缺地點副詞才用 where。",
+"動詞形式":"整組記動詞後面接什麼：enjoy／avoid + V-ing、prevent A from V-ing、make／let + 原形、suggest that S (should) V、be used to + V-ing、be worth + V-ing。",
+"其他句構":"倒裝（Not only + 助動詞 + S）、分詞構句的主詞要一致、this／last／next 前不加介系詞。",
+"逐字翻譯":"先想英文會怎麼說，不要一個中文字對一個英文字；能用一個簡單動詞（plan、read、stay up）就不要拼湊。",
+"動詞搭配":"名詞前面用哪個動詞要整組背：make progress／a mistake／a decision、take an exam／a break、spend money on、borrow 借入／lend 借出。",
+"介系詞":"介系詞跟著前面的字整組背：good at、afraid of、interested in、responsible for、depend on；face、discuss、call 後面不加介系詞。",
+"可數／不可數":"homework、knowledge、progress、information、advice 不可數：不加 a、不加 s，用 much／a lot of。",
+"形容詞用法":"-ed 形容人的感受（bored、worried、interested），-ing 形容事物；price 用 high／low，traffic 用 heavy。",
+"名詞搭配":"記整個片語：raise awareness、take measures、have an impact on、take place、a sense of humor。",
+"動詞片語":"動詞加上 up、off、in 意思就改變：give up、put off、call off、come up with、hand in、get along with。",
+"連接用語":"because、since 後接子句；because of、despite、due to 後接名詞；in order to + V。"};
+
+/* ---------- practice engine ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const M={g:{list:G,name:'找錯＋訂正',ds:'點出錯在哪，再選改法'},c:{list:C,name:'中式英文',ds:'看中文，選最自然的英文'},f:{list:F,name:'搭配詞填空',ds:'打出缺少的那個字'},d:{list:D,name:'中翻英',ds:'看中文用法，寫出英文'}};
+const ORD=['g','c','f','d'],LET={g:'A',c:'B',f:'C',d:'D'};
+const NOTE={'一句兩動詞':['p1','Part 1'],'不完整句與連接詞':['n34','3.4 不完整句'],'連接用語':['n34','3.4 不完整句'],'單複數':['n31','3.1 主詞動詞一致'],'關係子句':['n32','3.2 關係子句'],'動詞形式':['n33','3.3 動詞形式'],'時態':['p2','Part 2'],'其他句構':['p2','Part 2'],'逐字翻譯':['p4','Part 4 中式英文'],'動詞搭配':['p4','Part 4 中式英文'],'形容詞用法':['p4','Part 4 中式英文'],'可數／不可數':['p4','Part 4 中式英文'],'介系詞':['p5','Part 5 搭配詞'],'名詞搭配':['p5','Part 5 搭配詞'],'動詞片語':['p5','Part 5 搭配詞']};
+const norm=(s,strict)=>{s=' '+s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[-–—_/]/g,' ').replace(/[.,!?;:"“”()（）…，。]/g,' ')+' ';
+  s=s.replace(/ (my|your|our|their|his|her|its|one's|someone's|somebody's|people's|sb's) /g," one's ").replace(/ (my|your|our|their|his|her|its|one's|someone's|somebody's|people's|sb's) /g," one's ");
+  if(!strict)s=s.replace(/ (a|an|the) /g,' ').replace(/ (a|an|the) /g,' ');
+  s=s.replace(/humour/g,'humor').replace(/\s+/g,' ').trim();
+  let t;do{t=s;s=s.replace(/^(i|to|be|am|is|are|was|were|i'm) /,'')}while(s!==t);return s};
+const dOk=(q,v)=>{const n=norm(v,q.strict);return !!n&&q.a.some(x=>norm(x,q.strict)===n)};
+
+let S={n:25,s:{},h:[],last:'g'};
+try{const x=JSON.parse(localStorage.getItem('ewn-v2')||'null');if(x&&x.s&&x.h)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('ewn-v2',JSON.stringify(S))}catch(e){}};
+let K=S.s[S.last]?S.last:'g',mode=K[0],R=null,pend=null,vw=null;
+const stage=$('stage'),act=$('act');
+const go=v=>{if(location.hash==='#'+v)route();else location.hash=v};
+const goNotes=id=>{pend=id;go('notes')};
+const inProg=m=>{const s=S.s[m];return s&&s.i<s.ord.length};
+function begin(m,idx,label){const key=idx?m+'*':m,ord=idx?shuf(idx):shuf(M[m].list.map((_,i)=>i));S.s[key]={ord,i:0,score:0,wrong:[],log:[],label:label||'',src:idx||null};S.last=K=key;mode=m;R=null;vw=null;save();go('quiz')}
+function resume(key){S.last=K=key;mode=key[0];R=null;vw=null;save();go('quiz')}
+const toks=s=>{const t=[];s.replace(/\[([^\]]+)\]|\S+/g,(m,g)=>{if(!g&&/^[.,!?]$/.test(m)&&t.length)t[t.length-1].t+=m;else t.push({t:g||m,e:!!g});return m});return t};
+const fixed=q=>q.ok?esc(q.s):q.c?`<b class="r">${esc(q.c)}</b>`:esc(q.s).replace(/\[([^\]]+)\]/,`<b class="r">${esc(q.o[0])}</b>`);
+const fill=q=>esc(q.s).replace('___',`<span class="blank f">${esc(q.o?q.o[0]:q.a[0])}</span>`);
+const fb=(ok,body,tag,ex)=>`<div class="fb ${ok?'ok':''}"><p class="v">${ok?'答對了':'再看一次'}</p>${body}<p>${tag?`<span class="tag">${esc(tag)}</span>`:''}${esc(ex)}</p></div>`;
+const noteBtn=k=>NOTE[k]?`<button class="nx sm alt" data-note="${NOTE[k][0]}">看筆記：${esc(NOTE[k][1])}</button>`:'';
+
+/* ---------- quiz ---------- */
+function render(){
+  const st=S.s[K];if(!st)return go('practice');
+  const L=M[mode].list,n=st.ord.length;
+  $('abT').textContent=M[mode].name+(st.label?'・'+st.label:'');
+  if(st.i>=n)return end(st);
+  st.rec=st.rec||[];if(vw!=null&&vw>=st.i)vw=null;
+  const ix=vw??st.i,rv=vw!=null;if(!rv&&!R&&st.rec[st.i])R={...st.rec[st.i]};
+  const q=L[st.ord[ix]],r=rv?(st.rec[ix]||{done:1,right:0}):(R||(R={}));
+  let h=`<div class="qb"><a class="pill" href="#practice">儲存進度並退出</a><button class="pill" data-act="restart">重來</button></div>${rv?`<p class="rvw">回顧第 ${ix+1} 題（已作答，不能修改）</p>`:''}<div class="top"><span>第 ${ix+1} / ${n} 題</span><span>答對 ${st.score} 題</span></div><div class="prog"><i style="width:${st.i/n*100}%"></i></div>`,a='';
+  if(mode==='g'){
+    const T=toks(q.s),pk=r.pick!=null;
+    h+=`<p class="ask">${pk?(q.ok?'這句的判斷結果：':'錯誤位置用紅色波浪線標出'):'點出句子裡錯誤的字詞；整句都對就按「這句沒有錯」。'}</p>
+    <div class="toks">${T.map((t,i)=>{let c='tok';if(pk){if(t.e)c+=' err';if(r.pick===i)c+=t.e?' good':' bad'}return `<button class="${c}" data-act="tok" data-i="${i}" ${pk?'disabled':''}>${esc(t.t)}</button>`}).join('')}</div>
+    <button class="noerr ${pk&&r.pick==='ok'?(q.ok?'good':'bad'):''}" data-act="ok" ${pk?'disabled':''}>這句沒有錯</button>`;
+    a=pk?'選出正確的改法':'第一步：找出錯誤';
+    if(pk&&!q.ok){
+      r.opts=r.opts||shuf(q.o);
+      h+=`<p class="ask" style="margin-top:18px">${r.found?'找對了！':'錯誤其實在紅色波浪線處。'}第二步：要怎麼改？</p><div class="opts">${r.opts.map((o,i)=>{let c='opt';if(r.fix!=null){if(o===q.o[0])c+=' good';else if(r.fix===i)c+=' bad'}return `<button class="${c}" data-act="fix" data-i="${i}" ${r.fix!=null?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`;
+    }
+    if(r.done)h+=fb(r.right,`<p>${fixed(q)}</p>`,q.k,q.e);
+  }else if(mode==='c'){
+    r.opts=r.opts||shuf(q.o);
+    h+=`<p class="zh">${esc(q.zh)}</p><p class="sen">${r.done?fill(q):esc(q.s).replace('___','<span class="blank">&nbsp;</span>')}</p>
+    <div class="opts">${r.opts.map((o,i)=>{let c='opt';if(r.done){if(o===q.o[0])c+=' good';else if(r.pick===i)c+=' bad'}return `<button class="${c}" data-act="mc" data-i="${i}" ${r.done?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`;
+    a='選出最自然的說法';
+    if(r.done)h+=fb(r.right,'',q.k,q.e);
+  }else if(mode==='d'){
+    h+=`<p class="ask">把這個用法翻成英文（不用整句；動詞用原形，冠詞和所有格不影響判分）</p><p class="sen" style="font-weight:700">${esc(q.zh)}</p>`;
+    if(r.hint&&!r.done)h+=`<p class="ask">提示：以「${esc(q.a[0].split(' ')[0])} …」開頭（共 ${q.a[0].split(' ').length} 個字）</p>`;
+    if(!r.done){h+=`<div class="fin"><input id="din" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="例如：make good use of time" aria-label="答案"><button data-act="dchk">確認</button><button class="hint" data-act="hint">提示</button><button class="hint" data-act="dshow">看答案</button></div>`}
+    else h+=fb(r.right,`${r.right?'':`<p>你的答案：${esc(r.val||'（空白）')}</p>`}<p>可接受的答案：<b class="r">${q.a.slice(0,6).map(esc).join('／')}</b>${q.a.length>6?'……':''}</p>`,q.k,q.e||'');
+  }else{
+    h+=`<p class="zh">${esc(q.zh)}</p><p class="sen">${r.done?fill(q):esc(q.s).replace('___','<span class="blank">'+(r.hint?esc(q.a[0][0])+'…':'&nbsp;')+'</span>')}</p>`;
+    if(!r.done){h+=`<div class="fin"><input id="fin" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="輸入缺少的單字" aria-label="答案"><button data-act="chk">確認</button><button class="hint" data-act="hint">提示首字母</button></div>`}
+    else h+=fb(r.right,r.right?'':`<p>你的答案：${esc(r.val||'（空白）')}</p>`,q.k,'搭配詞：'+q.e+(q.a.length>1?`（也可接受：${q.a.slice(1).join('、')}）`:''));
+  }
+  const pv=`<button class="nx alt" data-act="prev" ${ix>0?'':'disabled'}>‹ 上一題</button>`;
+  if(rv)a=`${pv}<span class="bs"><button class="nx" data-act="fwd">${ix+1<st.i?'下一題 ›':'回到目前的題目 ›'}</button></span>`;
+  else if(r.done)a=`${pv}<span class="bs"><button class="nx" data-act="next">${st.i+1<n?'下一題 ›':'看結果 ›'}</button></span>`;
+  else a=`${pv}${a.startsWith('<')?'':`<span class="ah" style="margin-left:auto">${a}</span>`}`;
+  stage.innerHTML=h;act.hidden=false;act.innerHTML=a;
+  if((mode==='f'||mode==='d')&&!r.done&&!rv){const f=$(mode==='f'?'fin':'din');f&&f.focus({preventScroll:true})}
+}
+function finish(right){const ae=document.activeElement;if(ae&&ae.blur)ae.blur();const st=S.s[K],qi=st.ord[st.i],k=M[mode].list[qi].k;R.done=1;R.right=right;st.rec=st.rec||[];st.rec[st.i]={...R};st.log.push({i:qi,k,r:right});S.h.push({m:mode,i:qi,k,r:right});if(S.h.length>3000)S.h=S.h.slice(-3000);if(right)st.score++;else st.wrong.push(qi);save();render();const f=stage.querySelector('.row [data-act=next]')||stage.querySelector('.fb');f&&setTimeout(()=>f.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
+const groups=log=>{const g={};log.forEach(x=>{(g[x.k]=g[x.k]||{n:0,w:[]}).n++;if(!x.r)g[x.k].w.push(x)});return Object.entries(g).sort((a,b)=>b[1].w.length/b[1].n-a[1].w.length/a[1].n||b[1].w.length-a[1].w.length)};
+const sumTable=rows=>`<div class="sum">${rows.map(([k,v])=>{const w=v.w.length,pc=Math.round(w/v.n*100);return `<div class="sr"><span class="sk">${esc(k)}</span><span class="sb"><i style="width:${pc}%"></i></span><span class="sn">錯 ${w} / ${v.n}</span></div>`}).join('')}</div>`;
+function end(st){
+  const n=st.log.length,L=M[mode].list,rows=groups(st.log),weak=rows.filter(r=>r[1].w.length);
+  const item=i=>{const q=L[i];return mode==='d'?`<li>${esc(q.zh)}<br><b class="r">${q.a.slice(0,4).map(esc).join('／')}</b></li>`:mode==='g'?`<li>${fixed(q)}<br><small>${esc(q.e)}</small></li>`:`<li>${esc(q.zh)}<br>${fill(q)}<br><small>${esc(q.e)}</small></li>`};
+  let h=`<div class="end"><p class="ask">本回合完成 ${n} 題</p><h3>${st.score} / ${n}</h3>`;
+  if(!weak.length)h+='<p class="lead">全部答對，這個題型很穩了。可以換其他題型，或把每回合題數調高。</p>';
+  else h+=`<p class="lead">答對率 ${Math.round(st.score/n*100)}%。依錯誤類型整理如下，錯得最多的在最前面。</p>
+    <h4>錯誤分析</h4>${sumTable(rows)}
+    <div class="focus"><b>最需要加強：${weak.slice(0,2).map(r=>esc(r[0])).join('、')}</b>${weak.slice(0,2).map(r=>`<p>${esc(r[0])}：${esc(TIP[r[0]]||'')}</p>`).join('')}</div>
+    <h4>錯題回顧</h4>${weak.map(([k,v])=>`<details ${k===weak[0][0]?'open':''}><summary>${esc(k)}（錯 ${v.w.length} 題）</summary><p class="tip">${esc(TIP[k]||'')}</p><ol>${v.w.map(x=>item(x.i)).join('')}</ol>${noteBtn(k)}</details>`).join('')}`;
+  h+=`<div class="row"><a class="nx sm alt" href="#report">看所有題型的錯誤分析</a></div></div>`;
+  stage.innerHTML=h;
+  const ag=K.endsWith('*')?'再練一次這批':'再一回合';act.hidden=false;act.innerHTML=`<span class="bs">${st.wrong.length?`<button class="nx alt" data-act="again">${ag}</button><button class="nx" data-act="redo">重練錯題</button>`:`<a class="nx alt" href="#practice">題型選單</a><button class="nx" data-act="again">${ag}</button>`}</span>`;
+}
+$('quiz').addEventListener('click',e=>{
+  const nb=e.target.closest('[data-note]');if(nb)return goNotes(nb.dataset.note);
+  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+  const st=S.s[K],a=b.dataset.act,i=+b.dataset.i,side=K.endsWith('*');
+  if(a==='again')return side?begin(mode,st.src,st.label):begin(mode);
+  if(a==='redo')return begin(mode,st.wrong,'錯題');
+  if(a==='restart'){if(b.dataset.sure)return begin(mode,st.src,st.label);b.dataset.sure=1;b.textContent='確定重來？再按一次';b.classList.add('warn');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='重來';b.classList.remove('warn')}},3000);return}
+  if(vw!=null&&!['prev','fwd'].includes(a))return;
+  const q=M[mode].list[st.ord[st.i]],r=R;
+  if(a==='tok'||a==='ok'){r.pick=a==='ok'?'ok':i;if(q.ok)return finish(a==='ok');r.found=a==='tok'&&toks(q.s)[i].e;render()}
+  else if(a==='fix'){r.fix=i;finish(r.found&&r.opts[i]===q.o[0])}
+  else if(a==='mc'){r.pick=i;finish(r.opts[i]===q.o[0])}
+  else if(a==='hint'){r.hint=1;render()}
+  else if(a==='dchk'){const v=$('din').value;r.val=v.trim();finish(dOk(q,v))}
+  else if(a==='dshow'){r.val='（看答案）';finish(false)}
+  else if(a==='chk'){const v=$('fin').value;r.val=v.trim();finish(q.a.includes(v.toLowerCase().replace(/[.,!?]/g,'').trim().replace(/\s+/g,' ')))}
+  else if(a==='next'){st.i++;R=null;save();render();scrollTo(0,0)}
+  else if(a==='prev'){vw=(vw??st.i)-1;render();scrollTo(0,0)}
+  else if(a==='fwd'){vw=vw+1>=st.i?null:vw+1;render();scrollTo(0,0)}
+});
+stage.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='fin'||e.target.id==='din')){e.preventDefault();stage.querySelector('[data-act=chk],[data-act=dchk]').click()}});
+
+/* ---------- practice menu ---------- */
+function renderPractice(){
+  const hist=S.h.length,ok=S.h.filter(x=>x.r).length,wk=groups(S.h).filter(r=>r[1].w.length);
+  $('pv').innerHTML=`<h2>選一個題型</h2><p class="lead">每回合 50 題，每次開始都會重新隨機排序。中途離開會記住進度，回來可以繼續。</p>
+  <div class="mcs" style="margin-top:20px">${ORD.map(m=>{const s=S.s[m],x=S.s[m+'*'],L=M[m].list.length;let st='尚未練習',bs=`<button class="nx sm" data-new="${m}">開始（${L} 題）</button>`;
+    const wr=s&&s.wrong.length?`<button class="nx sm alt" data-redo="${m}">練已錯的題（${s.wrong.length}）</button>`:'';
+    if(s&&s.i<s.ord.length){st=`進行中：第 ${s.i+1} / ${s.ord.length} 題，答對 ${s.score}，答錯 ${s.wrong.length}`;bs=`<button class="nx sm" data-resume="${m}">繼續</button>${wr}<button class="nx sm alt" data-new="${m}">重新開始</button>`}
+    else if(s){st=`上一回合：${s.score} / ${s.ord.length}`;bs=`<button class="nx sm" data-new="${m}">再一回合（重新隨機）</button>${wr}`}
+    const xs=x&&x.i<x.ord.length?`<span class="sts">${esc(x.label)}練習進行中：第 ${x.i+1} / ${x.ord.length} 題 <button class="nx sm alt" data-resume="${m}*" style="margin-left:6px">繼續</button></span>`:'';
+    return `<div class="mc"><b>${LET[m]}　${M[m].name}</b><span class="ds">${M[m].ds}・題庫 ${L} 題</span><span class="sts">${st}</span>${xs}<div class="bs">${bs}</div></div>`}).join('')}</div>
+  ${hist?`<div class="rc"><span>累計作答 <b>${hist}</b> 題，答對率 <b>${Math.round(ok/hist*100)}%</b>${wk.length?`。目前最弱：<b>${esc(wk[0][0])}</b>`:''}</span><a class="nx sm" href="#report">看錯誤分析 ›</a></div>`:''}`;
+}
+$('practice').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.new)begin(d.new);else if(d.resume)resume(d.resume);else if(d.redo)begin(d.redo,S.s[d.redo].wrong,'錯題')});
+
+/* ---------- report ---------- */
+function renderReport(){
+  const hist=S.h.length;
+  if(!hist){$('rv').innerHTML='<h2>錯誤分析</h2><p class="lead">還沒有作答紀錄。先到題型選單做一回合吧。</p><div class="row"><a class="nx" href="#practice">去練習</a></div>'+backupHTML();return}
+  const ok=S.h.filter(x=>x.r).length,rows=groups(S.h),weak=rows.filter(r=>r[1].w.length);
+  const per=ORD.filter(m=>S.h.some(x=>x.m===m)).map(m=>{const l=S.h.filter(x=>x.m===m);return `<div class="sr"><span class="sk">${M[m].name}</span><span class="sb"><i style="width:${Math.round(l.filter(x=>!x.r).length/l.length*100)}%"></i></span><span class="sn">錯 ${l.filter(x=>!x.r).length} / ${l.length}</span></div>`}).join('');
+  $('rv').innerHTML=`<h2>錯誤分析</h2><p class="lead">所有題型累計 ${hist} 題，答對 ${ok} 題（${Math.round(ok/hist*100)}%）。</p>
+  <h4 style="margin:24px 0 10px">依錯誤類型</h4>${sumTable(rows)}
+  <h4 style="margin:24px 0 10px">依題型</h4><div class="sum">${per}</div>
+  ${weak.length?`<h4 style="margin:28px 0 6px">逐項加強</h4><p class="lead">從錯誤率最高的開始：先看筆記，再做這類型的題目。</p>${weak.map(([k,v])=>{const ms=ORD.filter(m=>M[m].list.some(q=>q.k===k));return `<div class="cat"><b>${esc(k)}</b>　<span class="ah">錯 ${v.w.length} / ${v.n}</span><p style="margin:6px 0 0;font-size:15px">${esc(TIP[k]||'')}</p><div class="bs">${noteBtn(k)}${ms.map(m=>`<button class="nx sm" data-cat="${esc(k)}" data-m="${m}">練這類題：${M[m].name}（${M[m].list.filter(q=>q.k===k).length}）</button>`).join('')}</div></div>`}).join('')}`:'<p class="lead">目前沒有錯題，表現很好！</p>'}
+  <div class="row" style="margin-top:28px"><button class="nx sm alt" id="clr">清除作答紀錄</button></div>`+backupHTML();
+}
+const backupHTML=()=>`<h4 style="margin:32px 0 6px">備份與還原進度</h4><p class="lead">進度存在這台裝置上。換裝置或清除瀏覽器資料前，先按「產生備份碼」，把整段文字複製存起來（例如傳給自己）；之後貼回下面的框，按「還原」就能找回進度。</p>
+  <textarea id="bk" rows="4" style="width:100%;margin-top:10px;font:14px/1.4 ui-monospace,monospace;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)" placeholder="備份碼會出現在這裡；要還原時把備份碼貼在這裡"></textarea>
+  <div class="row" style="margin-top:8px"><button class="nx sm" id="bkm">產生備份碼</button><button class="nx sm alt" id="bkc">複製</button><button class="nx sm alt" id="bkr">還原</button></div><p class="lead" id="bkmsg" aria-live="polite"></p>`;
+$('report').addEventListener('click',e=>{const t=e.target,msg=m=>$('bkmsg').textContent=m;
+  if(t.id==='bkm'){$('bk').value=JSON.stringify({ewn:2,S,ck});msg('已產生，請按「複製」或自己全選複製。');return}
+  if(t.id==='bkc'){const v=$('bk').value;if(!v)return msg('請先產生備份碼。');(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>msg('已複製。'),()=>{$('bk').select();msg('請長按框內文字手動複製。')});return}
+  if(t.id==='bkr'){try{const x=JSON.parse($('bk').value);if(!x||x.ewn!==2||!x.S||!x.S.s||!Array.isArray(x.S.h))throw 0;S=Object.assign({n:25,s:{},h:[],last:'g'},x.S);ck=Array.isArray(x.ck)?x.ck:[];save();saveCk();drawCk();K=S.s[S.last]?S.last:'g';mode=K[0];renderReport();msg('已還原進度。')}catch(err){msg('備份碼格式不對，請確認有完整貼上。')}return}
+const nb=e.target.closest('[data-note]');if(nb)return goNotes(nb.dataset.note);const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.cat){const k=b.dataset.cat,m=b.dataset.m;begin(m,M[m].list.map((q,i)=>q.k===k?i:-1).filter(i=>i>=0),k)}
+  else if(b.id==='clr'){if(b.dataset.sure){S.h=[];S.s={};save();renderReport()}else{b.dataset.sure=1;b.textContent='確定清除？再按一次'}}});
+
+/* ---------- notes links ---------- */
+$('subnav').addEventListener('click',e=>{const g=e.target.dataset.go;if(g)$(g).scrollIntoView({behavior:'smooth'})});
+$('notes').addEventListener('click',e=>{const b=e.target.closest('[data-practice]');if(!b)return;const m=b.dataset.practice;inProg(m)?resume(m):begin(m)});
+
+/* ---------- home ---------- */
+function renderHome(){const ks=Object.keys(S.s),m=inProg(S.last)?S.last:ks.find(inProg);const s=m&&S.s[m];
+  $('cont').innerHTML=s?`<div class="cont"><span>上次做到 <b>${M[m[0]].name}${s.label?'・'+esc(s.label):''}</b> 第 ${s.i+1} / ${s.ord.length} 題</span><button class="nx sm" data-resume="${m}">繼續</button></div>`:''}
+$('cont').addEventListener('click',e=>{const b=e.target.closest('[data-resume]');if(b)resume(b.dataset.resume)});
+
+/* ---------- routing ---------- */
+const VIEWS=['home','notes','practice','quiz','report'];
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
+  if(v==='quiz'&&!S.s[K]){const k=Object.keys(S.s)[0];if(k){K=k;mode=k[0]}else v='practice'}
+  VIEWS.forEach(x=>$(x).hidden=x!==v);
+  $('ab').hidden=v==='home';
+  const L=$('abL'),Rr=$('abR');
+  const cfg={notes:['#home','‹ 首頁','筆記','<a href="#practice">練習 ›</a>'],practice:['#home','‹ 首頁','練習','<a href="#notes">筆記 ›</a>'],quiz:['#practice','','',''],report:['#practice','‹ 題型選單','錯誤分析','']}[v];
+  if(cfg){L.href=cfg[0];L.textContent=cfg[1];L.style.visibility=cfg[1]?"":"hidden";$('abT').textContent=cfg[2];Rr.innerHTML=cfg[3]}
+  if(v==='home')renderHome();if(v==='practice')renderPractice();if(v==='report')renderReport();
+  if(v==='quiz'){R=null;vw=null;render()}
+  if(v==='notes'&&pend){const el=$(pend);pend=null;el&&setTimeout(()=>el.scrollIntoView(),0)}else scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+</script>
+</body>
+</html>
